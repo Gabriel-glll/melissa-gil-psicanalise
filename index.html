@@ -4,49 +4,83 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Melissa Gil | Psicanalista Clínica</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <!-- NAV -->
-  <nav>
+  <nav id="navbar">
     <span class="nav-logo">Melissa Gil</span>
     <ul>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#atendimento">Atendimento</a></li>
+      <li><a href="#agenda">Agenda</a></li>
       <li><a href="#depoimentos">Depoimentos</a></li>
       <li><a href="#contato" class="btn-nav">Agendar</a></li>
     </ul>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
   </nav>
+  <div class="nav-mobile" id="navMobile">
+    <a href="#sobre" onclick="toggleMenu()">Sobre</a>
+    <a href="#atendimento" onclick="toggleMenu()">Atendimento</a>
+    <a href="#agenda" onclick="toggleMenu()">Agenda</a>
+    <a href="#depoimentos" onclick="toggleMenu()">Depoimentos</a>
+    <a href="#contato" onclick="toggleMenu()">Agendar</a>
+  </div>
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-content">
-      <p class="hero-sub">Psicanalista Clínica</p>
-      <h1>Melissa Gil</h1>
-      <p class="hero-desc">Um espaço de escuta, acolhimento e transformação.<br>Atendimento 100% online para todo o Brasil.</p>
-      <a href="#contato" class="btn-primary">Agendar uma conversa</a>
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content fade-in">
+      <p class="hero-badge">✦ Psicanalista Clínica</p>
+      <h1>Melissa<br><em>Gil</em></h1>
+      <p class="hero-desc">Um espaço seguro de escuta, acolhimento e transformação.<br>Atendimento online para todo o Brasil.</p>
+      <div class="hero-btns">
+        <a href="#agenda" class="btn-primary">Ver horários disponíveis</a>
+        <a href="#sobre" class="btn-ghost">Conhecer mais</a>
+      </div>
     </div>
-    <div class="hero-shape"></div>
+    <div class="hero-image-card fade-in-right">
+      <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=500&q=80" alt="Psicanalista" />
+      <div class="hero-card-tag">Online para todo o Brasil 🇧🇷</div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>role para baixo</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- FRASE -->
+  <section class="frase">
+    <div class="container">
+      <blockquote class="fade-in">
+        "Onde a palavra encontra espaço, a cura começa."
+      </blockquote>
+    </div>
   </section>
 
   <!-- SOBRE -->
   <section class="sobre" id="sobre">
     <div class="container two-col">
-      <div class="sobre-img">
-        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="Psicanalista" class="sobre-foto" />
+      <div class="sobre-imgs fade-in-left">
+        <img class="img-main" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="Melissa Gil" />
+        <img class="img-float" src="https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?w=300&q=80" alt="Ambiente" />
       </div>
-      <div class="sobre-text">
+      <div class="sobre-text fade-in-right">
         <p class="label">Sobre mim</p>
         <h2>Escuta que acolhe,<br>fala que liberta.</h2>
         <p>Sou Melissa Gil, psicanalista clínica comprometida com um atendimento humano, ético e cuidadoso. Acredito que cada pessoa carrega uma história única que merece ser ouvida com atenção e respeito.</p>
-        <p>Minha prática é orientada pela psicanálise, um espaço onde é possível falar livremente, compreender padrões e encontrar novos caminhos para viver com mais leveza.</p>
-        <ul class="sobre-lista">
-          <li>✦ Atendimento individual adulto</li>
-          <li>✦ Psicanálise clínica</li>
-          <li>✦ Online para todo o Brasil</li>
-        </ul>
+        <p>Minha prática é orientada pela psicanálise — um espaço onde é possível falar livremente, compreender padrões que se repetem e encontrar novos caminhos para viver com mais leveza.</p>
+        <div class="sobre-stats">
+          <div class="stat"><strong>100%</strong><span>Online</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>Dom–Sex</strong><span>Disponibilidade</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>Todo BR</strong><span>Atendimento</span></div>
+        </div>
+        <a href="#agenda" class="btn-primary">Ver horários</a>
       </div>
     </div>
   </section>
@@ -54,45 +88,121 @@
   <!-- ATENDIMENTO -->
   <section class="atendimento" id="atendimento">
     <div class="container">
-      <p class="label center">Atendimento</p>
-      <h2 class="center">Como posso te ajudar</h2>
-      <div class="cards">
+      <div class="section-header fade-in">
+        <p class="label center">Atendimento</p>
+        <h2 class="center">Como posso te ajudar</h2>
+        <p class="section-sub">Cada pessoa é única. Meu trabalho é criar um espaço seguro para que você possa se expressar livremente.</p>
+      </div>
+      <div class="cards fade-in">
         <div class="card">
-          <div class="card-icon">🌿</div>
-          <h3>Sessões individuais</h3>
-          <p>Espaço semanal de escuta e reflexão para questões emocionais, relacionamentos, ansiedade e autoconhecimento.</p>
+          <img src="https://images.unsplash.com/photo-1499728603263-13726abce5fd?w=400&q=80" alt="Escuta" class="card-img" />
+          <div class="card-body">
+            <div class="card-icon">🌿</div>
+            <h3>Sessões individuais</h3>
+            <p>Espaço semanal de escuta e reflexão para questões emocionais, relacionamentos, ansiedade e autoconhecimento.</p>
+          </div>
+        </div>
+        <div class="card card-destaque">
+          <img src="https://images.unsplash.com/photo-1586473219010-2ffc57b0d282?w=400&q=80" alt="Online" class="card-img" />
+          <div class="card-body">
+            <div class="card-icon">💻</div>
+            <h3>Atendimento online</h3>
+            <p>Sessões via videochamada com o mesmo cuidado e sigilo. Atendo todo o Brasil com flexibilidade de horários.</p>
+          </div>
         </div>
         <div class="card">
-          <div class="card-icon">💻</div>
-          <h3>Atendimento online</h3>
-          <p>Sessões via videochamada com o mesmo cuidado e sigilo do atendimento presencial. Para todo o Brasil.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🕐</div>
-          <h3>Horários disponíveis</h3>
-          <p>Segunda a sexta: manhã e tarde.<br>Alguns horários disponíveis aos sábados.<br>Entre em contato para verificar.</p>
+          <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&q=80" alt="Bem-estar" class="card-img" />
+          <div class="card-body">
+            <div class="card-icon">💫</div>
+            <h3>Autoconhecimento</h3>
+            <p>Um mergulho profundo em quem você é, o que sente e o que deseja. A psicanálise como ferramenta de vida.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- BANNER -->
+  <section class="banner fade-in">
+    <div class="container banner-inner">
+      <div class="banner-text">
+        <h2>"O primeiro passo é o mais importante.<br>Dê o seu hoje."</h2>
+        <a href="#agenda" class="btn-white">Verificar disponibilidade</a>
+      </div>
+      <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=500&q=80" alt="Bem-estar" class="banner-img" />
+    </div>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="agenda-section" id="agenda">
+    <div class="container">
+      <div class="section-header fade-in">
+        <p class="label center">Agenda</p>
+        <h2 class="center">Horários disponíveis</h2>
+        <p class="section-sub">Selecione um horário livre e solicite seu atendimento direto pelo WhatsApp.</p>
+      </div>
+
+      <div class="agenda-nav fade-in">
+        <button class="agenda-btn-nav" id="btnPrev" onclick="changeWeek(-1)">‹ Anterior</button>
+        <span class="agenda-periodo" id="agendaPeriodo"></span>
+        <button class="agenda-btn-nav" id="btnNext" onclick="changeWeek(1)">Próxima semana ›</button>
+      </div>
+
+      <div class="agenda-grid fade-in" id="agendaGrid"></div>
+
+      <div class="agenda-legenda fade-in">
+        <span class="leg leg-livre">● Disponível</span>
+        <span class="leg leg-ocupado">● Indisponível</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="modal-icon">🌸</div>
+      <h3>Solicitar atendimento</h3>
+      <p class="modal-info" id="modalInfo"></p>
+      <div class="modal-form">
+        <input type="text" id="modalNome" placeholder="Seu nome completo" />
+        <input type="text" id="modalDuvida" placeholder="Mensagem (opcional)" />
+        <button class="btn-primary" onclick="enviarWhatsApp()">💬 Confirmar pelo WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
   <!-- DEPOIMENTOS -->
   <section class="depoimentos" id="depoimentos">
     <div class="container">
-      <p class="label center">Depoimentos</p>
-      <h2 class="center">O que dizem os pacientes</h2>
-      <div class="depo-grid">
+      <div class="section-header fade-in">
+        <p class="label center">Depoimentos</p>
+        <h2 class="center">O que dizem os pacientes</h2>
+      </div>
+      <div class="depo-grid fade-in">
         <div class="depo-card">
+          <div class="depo-stars">★★★★★</div>
           <p>"O atendimento da Melissa mudou minha forma de ver a mim mesmo. Um espaço seguro e acolhedor que nunca imaginei encontrar."</p>
-          <span>— R.S., paciente</span>
+          <div class="depo-autor">
+            <div class="depo-avatar">R</div>
+            <span>R.S., paciente</span>
+          </div>
+        </div>
+        <div class="depo-card depo-destaque">
+          <div class="depo-stars">★★★★★</div>
+          <p>"Depois de anos evitando buscar ajuda, finalmente encontrei um lugar onde me sinto ouvida de verdade. Gratidão enorme pela Melissa."</p>
+          <div class="depo-autor">
+            <div class="depo-avatar">C</div>
+            <span>C.M., paciente</span>
+          </div>
         </div>
         <div class="depo-card">
-          <p>"Depois de anos evitando buscar ajuda, finalmente encontrei um lugar onde me sinto ouvida de verdade. Gratidão enorme."</p>
-          <span>— C.M., paciente</span>
-        </div>
-        <div class="depo-card">
-          <p>"A Melissa tem um jeito único de conduzir as sessões. Me ajudou a entender padrões que eu repetia sem perceber."</p>
-          <span>— T.F., paciente</span>
+          <div class="depo-stars">★★★★★</div>
+          <p>"A Melissa tem um jeito único de conduzir as sessões. Me ajudou a entender padrões que eu repetia sem perceber há anos."</p>
+          <div class="depo-autor">
+            <div class="depo-avatar">T</div>
+            <span>T.F., paciente</span>
+          </div>
         </div>
       </div>
     </div>
@@ -100,22 +210,65 @@
 
   <!-- CONTATO -->
   <section class="contato" id="contato">
-    <div class="container center">
-      <p class="label">Contato</p>
-      <h2>Vamos conversar?</h2>
-      <p class="contato-desc">Entre em contato para agendar uma sessão ou tirar dúvidas.<br>Responderei em breve.</p>
-      <div class="contato-btns">
-        <a href="https://wa.me/5519993226576" target="_blank" class="btn-primary">💬 WhatsApp</a>
-        <a href="mailto:melgil909@gmail.com" class="btn-secondary">✉ E-mail</a>
+    <div class="container contato-inner">
+      <div class="contato-text fade-in-left">
+        <p class="label">Contato</p>
+        <h2>Vamos dar o primeiro passo juntos?</h2>
+        <p>Entre em contato para agendar uma sessão ou tirar dúvidas. Responderei com carinho e brevidade.</p>
+        <div class="contato-btns">
+          <a href="https://wa.me/5519993226576" target="_blank" class="btn-primary">💬 WhatsApp</a>
+          <a href="mailto:melgil909@gmail.com" class="btn-secondary">✉ E-mail</a>
+        </div>
+        <p class="contato-info">💻 Atendimento 100% online &nbsp;·&nbsp; Todo o Brasil</p>
       </div>
-      <p class="contato-info">💻 Atendimento 100% online &nbsp;|&nbsp; Todo o Brasil</p>
+      <div class="contato-img fade-in-right">
+        <img src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=500&q=80" alt="Contato" />
+      </div>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer>
-    <p>© 2026 Melissa Gil · Psicanalista Clínica · Todos os direitos reservados</p>
+    <div class="footer-inner">
+      <span class="nav-logo">Melissa Gil</span>
+      <p>Psicanalista Clínica · Atendimento online para todo o Brasil</p>
+      <p class="footer-copy">© 2026 Melissa Gil · Todos os direitos reservados</p>
+    </div>
   </footer>
 
+  <script src="agenda.js"></script>
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => observer.observe(el));
+
+    function toggleMenu() {
+      document.getElementById('navMobile').classList.toggle('open');
+    }
+
+    let slotSelecionado = '';
+    function abrirModal(info) {
+      slotSelecionado = info;
+      document.getElementById('modalInfo').textContent = '📅 ' + info;
+      document.getElementById('modalNome').value = '';
+      document.getElementById('modalDuvida').value = '';
+      document.getElementById('modalOverlay').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+    }
+    function enviarWhatsApp() {
+      const nome = document.getElementById('modalNome').value.trim() || 'Paciente';
+      const msg = document.getElementById('modalDuvida').value.trim();
+      const texto = `Olá Melissa! Sou ${nome} e gostaria de agendar um atendimento no horário: *${slotSelecionado}*. ${msg ? 'Mensagem: ' + msg : ''}`;
+      window.open('https://wa.me/5519993226576?text=' + encodeURIComponent(texto), '_blank');
+      closeModal();
+    }
+  </script>
 </body>
 </html>
